@@ -1,8 +1,20 @@
 {
   "rewrites": [
-    { "source": "/admin", "destination": "/" },
-    { "source": "/admin/", "destination": "/" },
-    { "source": "/extras", "destination": "/" },
-    { "source": "/extras/", "destination": "/" }
+    {
+      "source": "/admin",
+      "destination": "/"
+    },
+    {
+      "source": "/admin/",
+      "destination": "/"
+    },
+    {
+      "source": "/extras",
+      "destination": "/"
+    },
+    {
+      "source": "/extras/:path*",
+      "destination": "/"
+    }
   ]
 }
