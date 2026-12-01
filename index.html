@@ -50,6 +50,7 @@ document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if
 $("#openPublish").onclick=$("#heroPublish").onclick=()=>modal("publishModal");
 const extrasMenu=$("#extrasMenu"),extrasPage=$("#extrasPage"),heroSection=document.querySelector(".hero"),librarySection=$("#library");
 function openExtras(target){
+ if(!currentUser){alert("Ekstraları kullanmak için önce hesabına giriş yapmalısın.");return;}
  const allowed=["wallet","wheel","transfer","market","ai"];
  const page=allowed.includes(target)?target:"wallet";
  extrasPage.style.display="block";heroSection.style.display="none";librarySection.style.display="none";
@@ -60,7 +61,7 @@ function openExtras(target){
  window.scrollTo({top:0,behavior:"smooth"});
 }
 function closeExtras(){extrasPage.style.display="none";heroSection.style.display="";librarySection.style.display="";history.pushState({},"","/");}
-$("#extrasToggle").onclick=()=>{const open=extrasMenu.classList.toggle("open");$("#extrasToggle").setAttribute("aria-expanded",String(open));};
+$("#extrasToggle").onclick=()=>{if(!currentUser){alert("Ekstraları kullanmak için önce hesabına giriş yapmalısın.");return;}const open=extrasMenu.classList.toggle("open");$("#extrasToggle").setAttribute("aria-expanded",String(open));};
 extrasMenu.onclick=e=>{const b=e.target.closest("[data-extra]");if(b)openExtras(b.dataset.extra);};
 $("#backHome").onclick=closeExtras;
 window.addEventListener("popstate",()=>{const parts=location.pathname.split("/").filter(Boolean);if(parts[0]==="extras"&&!currentUser){history.replaceState({},"","/");extrasPage.style.display="none";heroSection.style.display="";librarySection.style.display="";return;}if(parts[0]==="extras"){extrasPage.style.display="block";heroSection.style.display="none";librarySection.style.display="none";const page=["wallet","wheel","transfer","market","ai"].includes(parts[1])?parts[1]:"wallet";document.querySelectorAll(".extra-card").forEach(card=>card.classList.toggle("active",card.id==="extra-"+page));if(page==="wallet")refreshWallet();if(page==="market")loadMarket();}else{extrasPage.style.display="none";heroSection.style.display="";librarySection.style.display="";}});
