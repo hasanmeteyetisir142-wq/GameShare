@@ -63,5 +63,7 @@ $("#refreshRequests").onclick=loadRequests;
 if(location.pathname==="/admin"){modal("adminLoginModal");db.auth.getSession().then(async({data})=>{if(!data.session)return;try{await adminCall({action:"list"});modal("adminLoginModal",false);$("#adminPanel").style.display="block";loadRequests()}catch{await db.auth.signOut();modal("adminLoginModal")}})}
 refreshAuthUI();
 loadGames();
+// Yeni oyunları ve yönetici silme taleplerini düzenli aralıklarla yenile.
+setInterval(async()=>{await loadGames();if($("#adminPanel").style.display!=="none")await loadRequests();},15000);
 </script>
 </body></html>
