@@ -25,7 +25,7 @@
 <article class="extra-card" id="extra-market"><div class="extra-icon">🏷️</div><h3>Yapımcı adı pazarı</h3><p>Mevcut yapımcı adını satışa çıkarabilir veya başka bir adı satın alabilirsin. Satıcı satıştan sonra otomatik yeni bir ad alır.</p><div class="field"><label>Satış fiyatı (BASE)</label><input id="listingPrice" type="number" min="1" max="1000000" value="100"></div><button class="btn" id="createListing">Adımı satışa çıkar</button><div id="marketListings" style="margin-top:14px"></div><p id="marketResult" class="muted"></p></article>
 <article class="extra-card" id="extra-ai"><div class="extra-icon">✨</div><h3>Yapay zekâ oyun yardımcısı</h3><p>Her başarılı istek 50 BASE. Topluluk oyunlarını inceleyebilir; yalnızca kendi oyunlarında, onayınla değişiklik hazırlayabilir.</p><div class="field"><label>İşlem türü</label><select id="aiMode"><option value="chat">Oyunlar hakkında soru sor / analiz et</option><option value="edit">Kendi oyunumda değişiklik hazırla</option></select></div><div class="field" id="aiGameField"><label>İncelenecek / düzenlenecek oyun</label><select id="aiGameSelect"><option value="">Oyunların yükleniyor…</option></select></div><div class="field"><label>Ne yapmasını istiyorsun?</label><textarea id="aiQuestion" maxlength="2000" placeholder="Oyunumdaki zıplama mekaniğini iyileştir veya bu oyunun nasıl çalıştığını açıkla…"></textarea></div><button class="btn primary" id="askAI">Sor / değişiklik hazırla (50 BASE)</button><div id="aiResult" class="muted" style="white-space:pre-wrap;margin-top:12px"></div><button class="btn" id="applyAiChanges" style="display:none;margin-top:12px">Onayla ve kendi oyunuma kaydet</button><small class="muted" style="display:block;margin-top:12px">Yapay zekâ kodu çalıştırmaz. Başka kullanıcıların oyunlarını değiştiremez. Değişiklikler sen onaylayıp kaydedene kadar uygulanmaz.</small></article>
 </div></section></section>
-<section id="adminPanel" class="adminonly"><div class="sectionhead"><div><h2>Oyun yönetimi</h2><p>Oyunları talep beklemeden düzenleyebilir veya kaldırabilirsin.</p></div><button class="btn small" id="refreshGames">Oyunları yenile</button></div><div id="adminGames"></div><div class="sectionhead" style="margin-top:36px"><div><h2>🛡️ Kod inceleme talepleri</h2><p>Kesin hata şüphesi bulunan oyunları incele; onayla veya reddet.</p></div><button class="btn small" id="refreshCodeReviews">Yenile</button></div><div id="codeReviewRequests"></div><div class="sectionhead" style="margin-top:36px"><div><h2>💠 Kullanıcıya BASE yükle</h2><p>Yalnızca yönetici kullanabilir. Miktar sınırı yoktur.</p></div></div><div class="request"><div class="row"><div class="field"><label>Hedef kullanıcının yapımcı adı</label><input id="adminBaseName" maxlength="40" placeholder="Örn. PixelUsta"></div><div class="field"><label>Yüklenecek BASE miktarı</label><input id="adminBaseAmount" type="number" min="1" step="1" placeholder="Örn. 1000000"></div></div><button class="btn primary" id="adminGrantBase">BASE yükle</button><p id="adminBaseResult" class="muted"></p></div><div class="sectionhead" style="margin-top:36px"><div><h2>Silme talepleri</h2><p>Bekleyen talepleri incele ve karar ver.</p></div><button class="btn small" id="refreshRequests">Yenile</button></div><div id="requests"></div></section>
+<section id="adminPanel" class="adminonly"><div class="sectionhead"><div><h2>Oyun yönetimi</h2><p>Oyunları talep beklemeden düzenleyebilir veya kaldırabilirsin.</p></div><button class="btn small" id="refreshGames">Oyunları yenile</button></div><div id="adminGames"></div><div class="sectionhead" style="margin-top:36px"><div><h2>🛡️ Kod inceleme talepleri</h2><p>Kesin hata şüphesi bulunan oyunları incele; onayla veya reddet.</p></div><div class="actions"><button class="btn small" id="refreshCodeReviews">Yenile</button><button class="btn primary small" id="rescanOldGames">Eski oyunları tara</button></div></div><p class="muted" id="rescanStatus"></p><div id="codeReviewRequests"></div><div class="sectionhead" style="margin-top:36px"><div><h2>💠 Kullanıcıya BASE yükle</h2><p>Yalnızca yönetici kullanabilir. Miktar sınırı yoktur.</p></div></div><div class="request"><div class="row"><div class="field"><label>Hedef kullanıcının yapımcı adı</label><input id="adminBaseName" maxlength="40" placeholder="Örn. PixelUsta"></div><div class="field"><label>Yüklenecek BASE miktarı</label><input id="adminBaseAmount" type="number" min="1" step="1" placeholder="Örn. 1000000"></div></div><button class="btn primary" id="adminGrantBase">BASE yükle</button><p id="adminBaseResult" class="muted"></p></div><div class="sectionhead" style="margin-top:36px"><div><h2>Silme talepleri</h2><p>Bekleyen talepleri incele ve karar ver.</p></div><button class="btn small" id="refreshRequests">Yenile</button></div><div id="requests"></div></section>
 </main>
 <footer><div class="wrap">© 2026 GameShare · Ücretsiz oyun paylaşım topluluğu</div></footer>
 
@@ -163,6 +163,35 @@ $("#codeReviewRequests").onclick=async e=>{
  try{await adminCall({action:"decide_code_review",id:b.dataset.reviewApprove||b.dataset.reviewReject,game_id:b.dataset.game,decision:approve?"approve":"reject",note});await loadCodeReviews();await loadGames();await loadAdminGames();alert(approve?"Oyun onaylandı ve yayımlandı.":"Oyun reddedildi.");}catch(err){alert(err.message);}
 };
 $("#refreshCodeReviews").onclick=loadCodeReviews;
+async function rescanOldGames(){
+ const button=$("#rescanOldGames"),status=$("#rescanStatus");
+ if(!confirm("Daha önce kontrol edilmemiş yayımlanmış oyunlar yeniden taransın mı? Olası hatalar işaretlenecek, ciddi hatalar admin incelemesine alınacak."))return;
+ button.disabled=true;status.textContent="Eski oyunlar taranıyor…";
+ let total=0,all=[];
+ try{
+  for(let batch=0;batch<10;batch++){
+   const {data:s}=await db.auth.getSession();
+   const token=s.session?.access_token;
+   if(!token)throw new Error("Yönetici oturumu bulunamadı.");
+   const r=await fetch(SUPABASE_URL+"/functions/v1/gameshare-codecheck",{
+    method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,Authorization:"Bearer "+token},
+    body:JSON.stringify({action:"rescan_existing"})
+   });
+   const d=await r.json();
+   if(!r.ok)throw new Error(d.error||"Eski oyunlar taranamadı.");
+   total+=d.scanned||0;all.push(...(d.results||[]));
+   status.textContent=total+" oyun kontrol edildi…";
+   if(!d.remaining||!d.scanned)break;
+  }
+  const bad=all.filter(x=>x.status==="pending_review").length;
+  const warn=all.filter(x=>x.status==="warning").length;
+  const clean=all.filter(x=>x.status==="clean").length;
+  status.textContent="Tamamlandı: "+total+" oyun tarandı · "+clean+" temiz · "+warn+" olası hatalı · "+bad+" admin incelemesinde.";
+  await loadCodeReviews();await loadGames();await loadAdminGames();
+ }catch(err){status.textContent="Tarama hatası: "+err.message;}
+ finally{button.disabled=false;}
+}
+$("#rescanOldGames").onclick=rescanOldGames;
 async function loadAdminGames(){try{const d=await adminCall({action:"list_games"});$("#adminGames").innerHTML=d.games.length?d.games.map(g=>'<div class="request"><b>'+esc(g.title)+'</b><p class="muted">'+esc(g.author_name)+' · '+esc(g.category)+'</p><div class="actions"><button class="btn small" data-edit-game="'+g.id+'">Düzenle</button><button class="btn small" style="border-color:#9b4545;color:#ffaaaa" data-delete-game="'+g.id+'">Doğrudan sil</button></div></div>').join(""):'<p class="muted">Yayında oyun yok.</p>'; }catch(err){$("#adminGames").textContent=err.message}}
 async function editAdminGame(id){const {data,error}=await db.from("games").select("id,title,description,category,author_name,game_code").eq("id",id).maybeSingle();if(error||!data){alert(error?.message||"Oyun bulunamadı.");return;}const fields=[["Oyun adı","title"],["Açıklama","description"],["Yapımcı adı","author_name"],["Kategori","category"],["HTML oyun kodu","game_code"]];const vals={};for(const [label,key] of fields){const v=prompt(label+"\n(Değişiklik istemiyorsan boş bırak)",data[key]??"");if(v===null)return;if(v!=="")vals[key]=v;}if(!Object.keys(vals).length){alert("Herhangi bir değişiklik yapılmadı.");return;}try{await adminCall({action:"update_game",id,...vals});await loadGames();await loadAdminGames();alert("Oyun güncellendi.");}catch(err){alert(err.message)}}
 $("#adminGames").onclick=async e=>{const edit=e.target.closest("[data-edit-game]"),del=e.target.closest("[data-delete-game]");if(edit)await editAdminGame(edit.dataset.editGame);if(del){if(!confirm("Bu oyunu doğrudan yayından kaldırmak istediğine emin misin?"))return;try{await adminCall({action:"delete_game",id:del.dataset.deleteGame});await loadGames();await loadAdminGames();alert("Oyun kaldırıldı.");}catch(err){alert(err.message)}}};
