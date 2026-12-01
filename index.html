@@ -101,10 +101,12 @@ async function saveGame(g,override=false){
  const button=override?$("#publishAnyway"):$("#publishForm button[type=submit],#publishForm button:not([type])");
  if(button)button.disabled=true;
  try{
+  if(!g.title?.trim()||!g.game_code?.trim())throw new Error("Oyun adı ve HTML oyun kodu zorunludur.");
   if(override){
    if(!currentUser)throw new Error("50 BASE karşılığında uyarıyı geçmek için önce hesabına giriş yapmalısın.");
    const {data,error}=await db.functions.invoke("gameshare-codecheck",{body:{action:"publish_override",game:g}});
-   if(error)throw error;if(data?.error)throw new Error(data.error);
+   if(error){let detail=error.message||"Edge Function hatası";if(error.context&&typeof error.context.json==="function"){try{const payload=await error.context.json();if(payload?.error)detail=payload.error;}catch{}}throw new Error(detail);}
+   if(data?.error)throw new Error(data.error);
   }else{
    const {error}=await db.from("games").insert({...g,status:"published",owner_id:currentUser?.id||null});
    if(error)throw new Error(error.message.includes("Bu yapımcı adı kayıtlı")?"Bu yapımcı adı bir hesaba ayrılmış. Başka bir ad seç.":error.message);
