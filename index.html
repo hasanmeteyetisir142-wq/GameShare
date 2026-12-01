@@ -80,8 +80,8 @@ async function refreshWallet(){
  const {data,error}=await db.rpc("base_get_balance");
  if(error){$("#baseBalance").textContent="Yüklenemedi";$("#baseViews").textContent=error.message;return;}
  $("#baseBalance").textContent=Number(data||0).toLocaleString("tr-TR")+" BASE";
- const {count}=await db.from("game_views").select("*",{count:"exact",head:true}).eq("user_id",currentUser.id);
- $("#baseViews").textContent=(count||0)+" geçerli görüntülenme · Her 10 görüntülenmede +100 BASE";
+ const {data:wallet}=await db.from("base_wallets").select("valid_views").eq("user_id",currentUser.id).maybeSingle();
+ $("#baseViews").textContent=(wallet?.valid_views||0)+" geçerli görüntülenme · Her 10 görüntülenmede +100 BASE";
  const {data:history}=await db.from("base_ledger").select("amount,reason,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(5);
  $("#walletHistory").innerHTML=(history||[]).map(x=>'<div>'+esc(x.reason)+' · <b>'+(x.amount>0?"+":"")+x.amount+' BASE</b></div>').join("")||"Henüz işlem yok.";
 }
