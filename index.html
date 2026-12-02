@@ -135,7 +135,7 @@ async function saveGame(g){
    throw new Error(detail);
   }
   if(!data?.ok)throw new Error(data?.error||"Oyun kaydedilemedi.");if(data.game?.game_code!==undefined&&data.game.game_code.length!==g.game_code.length)throw new Error("Kodun tamamı kaydedilemedi! Gönderilen: "+g.game_code.length+" karakter, kaydedilen: "+data.game.game_code.length+" karakter. Lütfen tekrar dene.");
-  $("#publishForm").reset();downloadedSourceId=null;sourceDownloadToken=null;downloadedSourceId=null;$("#coverPreview").innerHTML="";resetCodeCheck();modal("publishModal",false);await loadGames();
+  $("#publishForm").reset();downloadedSourceId=null;sourceDownloadToken=null;downloadedSourceId=null;const coverPreview=$("#coverPreview");if(coverPreview)coverPreview.innerHTML="";resetCodeCheck();modal("publishModal",false);await loadGames();
   alert(data.message||"Oyun paylaşım işlemi tamamlandı.");
  }catch(err){alert("Paylaşım yapılamadı: "+(err.message||"Bilinmeyen hata"));}
  finally{if(button)button.disabled=false;}
