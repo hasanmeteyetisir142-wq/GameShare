@@ -1,0 +1,1373 @@
+{
+  "tables": [
+    {
+      "udt": "uuid",
+      "type": "uuid",
+      "table": "base_game_views",
+      "column": "user_id",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "uuid",
+      "type": "uuid",
+      "table": "base_game_views",
+      "column": "game_id",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "timestamptz",
+      "type": "timestamp with time zone",
+      "table": "base_game_views",
+      "column": "created_at",
+      "default": "now()",
+      "nullable": "NO"
+    },
+    {
+      "udt": "int8",
+      "type": "bigint",
+      "table": "base_ledger",
+      "column": "id",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "uuid",
+      "type": "uuid",
+      "table": "base_ledger",
+      "column": "user_id",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "int8",
+      "type": "bigint",
+      "table": "base_ledger",
+      "column": "amount",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "text",
+      "type": "text",
+      "table": "base_ledger",
+      "column": "reason",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "text",
+      "type": "text",
+      "table": "base_ledger",
+      "column": "reference_id",
+      "default": null,
+      "nullable": "YES"
+    },
+    {
+      "udt": "timestamptz",
+      "type": "timestamp with time zone",
+      "table": "base_ledger",
+      "column": "created_at",
+      "default": "now()",
+      "nullable": "NO"
+    },
+    {
+      "udt": "uuid",
+      "type": "uuid",
+      "table": "base_spins",
+      "column": "user_id",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "date",
+      "type": "date",
+      "table": "base_spins",
+      "column": "spin_date",
+      "default": "(timezone('utc'::text, now()))::date",
+      "nullable": "NO"
+    },
+    {
+      "udt": "int8",
+      "type": "bigint",
+      "table": "base_spins",
+      "column": "reward",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "timestamptz",
+      "type": "timestamp with time zone",
+      "table": "base_spins",
+      "column": "created_at",
+      "default": "now()",
+      "nullable": "NO"
+    },
+    {
+      "udt": "uuid",
+      "type": "uuid",
+      "table": "base_wallets",
+      "column": "user_id",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "int8",
+      "type": "bigint",
+      "table": "base_wallets",
+      "column": "balance",
+      "default": "0",
+      "nullable": "NO"
+    },
+    {
+      "udt": "int8",
+      "type": "bigint",
+      "table": "base_wallets",
+      "column": "valid_views",
+      "default": "0",
+      "nullable": "NO"
+    },
+    {
+      "udt": "timestamptz",
+      "type": "timestamp with time zone",
+      "table": "base_wallets",
+      "column": "updated_at",
+      "default": "now()",
+      "nullable": "NO"
+    },
+    {
+      "udt": "uuid",
+      "type": "uuid",
+      "table": "base_wheel_spins",
+      "column": "user_id",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "date",
+      "type": "date",
+      "table": "base_wheel_spins",
+      "column": "spin_date",
+      "default": "(timezone('utc'::text, now()))::date",
+      "nullable": "NO"
+    },
+    {
+      "udt": "int8",
+      "type": "bigint",
+      "table": "base_wheel_spins",
+      "column": "reward",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "timestamptz",
+      "type": "timestamp with time zone",
+      "table": "base_wheel_spins",
+      "column": "created_at",
+      "default": "now()",
+      "nullable": "NO"
+    },
+    {
+      "udt": "uuid",
+      "type": "uuid",
+      "table": "copy_game_view_events",
+      "column": "original_game_id",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "uuid",
+      "type": "uuid",
+      "table": "copy_game_view_events",
+      "column": "viewer_id",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "timestamptz",
+      "type": "timestamp with time zone",
+      "table": "copy_game_view_events",
+      "column": "created_at",
+      "default": "now()",
+      "nullable": "NO"
+    },
+    {
+      "udt": "uuid",
+      "type": "uuid",
+      "table": "copy_view_reward_milestones",
+      "column": "original_game_id",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "int4",
+      "type": "integer",
+      "table": "copy_view_reward_milestones",
+      "column": "milestone",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "timestamptz",
+      "type": "timestamp with time zone",
+      "table": "copy_view_reward_milestones",
+      "column": "created_at",
+      "default": "now()",
+      "nullable": "NO"
+    },
+    {
+      "udt": "uuid",
+      "type": "uuid",
+      "table": "creator_name_listings",
+      "column": "id",
+      "default": "gen_random_uuid()",
+      "nullable": "NO"
+    },
+    {
+      "udt": "uuid",
+      "type": "uuid",
+      "table": "creator_name_listings",
+      "column": "seller_id",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "text",
+      "type": "text",
+      "table": "creator_name_listings",
+      "column": "creator_name",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "int8",
+      "type": "bigint",
+      "table": "creator_name_listings",
+      "column": "price",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "text",
+      "type": "text",
+      "table": "creator_name_listings",
+      "column": "status",
+      "default": "'active'::text",
+      "nullable": "NO"
+    },
+    {
+      "udt": "timestamptz",
+      "type": "timestamp with time zone",
+      "table": "creator_name_listings",
+      "column": "created_at",
+      "default": "now()",
+      "nullable": "NO"
+    },
+    {
+      "udt": "uuid",
+      "type": "uuid",
+      "table": "creator_name_listings",
+      "column": "sold_to",
+      "default": null,
+      "nullable": "YES"
+    },
+    {
+      "udt": "timestamptz",
+      "type": "timestamp with time zone",
+      "table": "creator_name_listings",
+      "column": "sold_at",
+      "default": null,
+      "nullable": "YES"
+    },
+    {
+      "udt": "uuid",
+      "type": "uuid",
+      "table": "creator_profiles",
+      "column": "user_id",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "text",
+      "type": "text",
+      "table": "creator_profiles",
+      "column": "creator_name",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "timestamptz",
+      "type": "timestamp with time zone",
+      "table": "creator_profiles",
+      "column": "created_at",
+      "default": "now()",
+      "nullable": "NO"
+    },
+    {
+      "udt": "uuid",
+      "type": "uuid",
+      "table": "deletion_requests",
+      "column": "id",
+      "default": "gen_random_uuid()",
+      "nullable": "NO"
+    },
+    {
+      "udt": "uuid",
+      "type": "uuid",
+      "table": "deletion_requests",
+      "column": "game_id",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "text",
+      "type": "text",
+      "table": "deletion_requests",
+      "column": "reason",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "timestamptz",
+      "type": "timestamp with time zone",
+      "table": "deletion_requests",
+      "column": "created_at",
+      "default": "now()",
+      "nullable": "NO"
+    },
+    {
+      "udt": "text",
+      "type": "text",
+      "table": "deletion_requests",
+      "column": "status",
+      "default": "'pending'::text",
+      "nullable": "NO"
+    },
+    {
+      "udt": "text",
+      "type": "text",
+      "table": "deletion_requests",
+      "column": "admin_note",
+      "default": null,
+      "nullable": "YES"
+    },
+    {
+      "udt": "uuid",
+      "type": "uuid",
+      "table": "game_download_tokens",
+      "column": "id",
+      "default": "gen_random_uuid()",
+      "nullable": "NO"
+    },
+    {
+      "udt": "uuid",
+      "type": "uuid",
+      "table": "game_download_tokens",
+      "column": "token",
+      "default": "gen_random_uuid()",
+      "nullable": "NO"
+    },
+    {
+      "udt": "uuid",
+      "type": "uuid",
+      "table": "game_download_tokens",
+      "column": "game_id",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "timestamptz",
+      "type": "timestamp with time zone",
+      "table": "game_download_tokens",
+      "column": "created_at",
+      "default": "now()",
+      "nullable": "NO"
+    },
+    {
+      "udt": "timestamptz",
+      "type": "timestamp with time zone",
+      "table": "game_download_tokens",
+      "column": "expires_at",
+      "default": "(now() + '24:00:00'::interval)",
+      "nullable": "NO"
+    },
+    {
+      "udt": "timestamptz",
+      "type": "timestamp with time zone",
+      "table": "game_download_tokens",
+      "column": "used_at",
+      "default": null,
+      "nullable": "YES"
+    },
+    {
+      "udt": "uuid",
+      "type": "uuid",
+      "table": "game_review_requests",
+      "column": "id",
+      "default": "gen_random_uuid()",
+      "nullable": "NO"
+    },
+    {
+      "udt": "uuid",
+      "type": "uuid",
+      "table": "game_review_requests",
+      "column": "game_id",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "text",
+      "type": "text",
+      "table": "game_review_requests",
+      "column": "reason",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "jsonb",
+      "type": "jsonb",
+      "table": "game_review_requests",
+      "column": "details",
+      "default": "'[]'::jsonb",
+      "nullable": "NO"
+    },
+    {
+      "udt": "text",
+      "type": "text",
+      "table": "game_review_requests",
+      "column": "status",
+      "default": "'pending'::text",
+      "nullable": "NO"
+    },
+    {
+      "udt": "text",
+      "type": "text",
+      "table": "game_review_requests",
+      "column": "admin_note",
+      "default": null,
+      "nullable": "YES"
+    },
+    {
+      "udt": "timestamptz",
+      "type": "timestamp with time zone",
+      "table": "game_review_requests",
+      "column": "created_at",
+      "default": "now()",
+      "nullable": "NO"
+    },
+    {
+      "udt": "int8",
+      "type": "bigint",
+      "table": "game_views",
+      "column": "id",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "uuid",
+      "type": "uuid",
+      "table": "game_views",
+      "column": "user_id",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "uuid",
+      "type": "uuid",
+      "table": "game_views",
+      "column": "game_id",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "date",
+      "type": "date",
+      "table": "game_views",
+      "column": "viewed_on",
+      "default": "(timezone('utc'::text, now()))::date",
+      "nullable": "NO"
+    },
+    {
+      "udt": "timestamptz",
+      "type": "timestamp with time zone",
+      "table": "game_views",
+      "column": "created_at",
+      "default": "now()",
+      "nullable": "NO"
+    },
+    {
+      "udt": "uuid",
+      "type": "uuid",
+      "table": "games",
+      "column": "id",
+      "default": "gen_random_uuid()",
+      "nullable": "NO"
+    },
+    {
+      "udt": "text",
+      "type": "text",
+      "table": "games",
+      "column": "title",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "text",
+      "type": "text",
+      "table": "games",
+      "column": "description",
+      "default": "''::text",
+      "nullable": "NO"
+    },
+    {
+      "udt": "text",
+      "type": "text",
+      "table": "games",
+      "column": "category",
+      "default": "'Diğer'::text",
+      "nullable": "NO"
+    },
+    {
+      "udt": "text",
+      "type": "text",
+      "table": "games",
+      "column": "author_name",
+      "default": "'Anonim'::text",
+      "nullable": "NO"
+    },
+    {
+      "udt": "text",
+      "type": "text",
+      "table": "games",
+      "column": "game_code",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "timestamptz",
+      "type": "timestamp with time zone",
+      "table": "games",
+      "column": "created_at",
+      "default": "now()",
+      "nullable": "NO"
+    },
+    {
+      "udt": "text",
+      "type": "text",
+      "table": "games",
+      "column": "status",
+      "default": "'published'::text",
+      "nullable": "NO"
+    },
+    {
+      "udt": "uuid",
+      "type": "uuid",
+      "table": "games",
+      "column": "owner_id",
+      "default": null,
+      "nullable": "YES"
+    },
+    {
+      "udt": "text",
+      "type": "text",
+      "table": "games",
+      "column": "code_check_status",
+      "default": "'unchecked'::text",
+      "nullable": "NO"
+    },
+    {
+      "udt": "text",
+      "type": "text",
+      "table": "games",
+      "column": "code_check_summary",
+      "default": null,
+      "nullable": "YES"
+    },
+    {
+      "udt": "jsonb",
+      "type": "jsonb",
+      "table": "games",
+      "column": "code_check_issues",
+      "default": "'[]'::jsonb",
+      "nullable": "NO"
+    },
+    {
+      "udt": "text",
+      "type": "text",
+      "table": "games",
+      "column": "cover_image_url",
+      "default": null,
+      "nullable": "YES"
+    },
+    {
+      "udt": "text",
+      "type": "text",
+      "table": "games",
+      "column": "device_support",
+      "default": "'both'::text",
+      "nullable": "NO"
+    },
+    {
+      "udt": "uuid",
+      "type": "uuid",
+      "table": "games",
+      "column": "source_game_id",
+      "default": null,
+      "nullable": "YES"
+    },
+    {
+      "udt": "text",
+      "type": "text",
+      "table": "games",
+      "column": "original_title",
+      "default": null,
+      "nullable": "YES"
+    },
+    {
+      "udt": "text",
+      "type": "text",
+      "table": "games",
+      "column": "original_author_name",
+      "default": null,
+      "nullable": "YES"
+    },
+    {
+      "udt": "uuid",
+      "type": "uuid",
+      "table": "view_reward_milestones",
+      "column": "user_id",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "int4",
+      "type": "integer",
+      "table": "view_reward_milestones",
+      "column": "milestone",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "udt": "timestamptz",
+      "type": "timestamp with time zone",
+      "table": "view_reward_milestones",
+      "column": "created_at",
+      "default": "now()",
+      "nullable": "NO"
+    }
+  ],
+  "indexes": [
+    {
+      "name": "base_game_views_game_id_idx",
+      "table": "base_game_views",
+      "definition": "CREATE INDEX base_game_views_game_id_idx ON public.base_game_views USING btree (game_id)"
+    },
+    {
+      "name": "base_game_views_pkey",
+      "table": "base_game_views",
+      "definition": "CREATE UNIQUE INDEX base_game_views_pkey ON public.base_game_views USING btree (user_id, game_id)"
+    },
+    {
+      "name": "base_ledger_pkey",
+      "table": "base_ledger",
+      "definition": "CREATE UNIQUE INDEX base_ledger_pkey ON public.base_ledger USING btree (id)"
+    },
+    {
+      "name": "base_ledger_user_created_idx",
+      "table": "base_ledger",
+      "definition": "CREATE INDEX base_ledger_user_created_idx ON public.base_ledger USING btree (user_id, created_at DESC)"
+    },
+    {
+      "name": "base_spins_pkey",
+      "table": "base_spins",
+      "definition": "CREATE UNIQUE INDEX base_spins_pkey ON public.base_spins USING btree (user_id, spin_date)"
+    },
+    {
+      "name": "base_wallets_pkey",
+      "table": "base_wallets",
+      "definition": "CREATE UNIQUE INDEX base_wallets_pkey ON public.base_wallets USING btree (user_id)"
+    },
+    {
+      "name": "base_wheel_spins_pkey",
+      "table": "base_wheel_spins",
+      "definition": "CREATE UNIQUE INDEX base_wheel_spins_pkey ON public.base_wheel_spins USING btree (user_id, spin_date)"
+    },
+    {
+      "name": "copy_game_view_events_pkey",
+      "table": "copy_game_view_events",
+      "definition": "CREATE UNIQUE INDEX copy_game_view_events_pkey ON public.copy_game_view_events USING btree (original_game_id, viewer_id)"
+    },
+    {
+      "name": "copy_view_reward_milestones_pkey",
+      "table": "copy_view_reward_milestones",
+      "definition": "CREATE UNIQUE INDEX copy_view_reward_milestones_pkey ON public.copy_view_reward_milestones USING btree (original_game_id, milestone)"
+    },
+    {
+      "name": "creator_name_listings_active_idx",
+      "table": "creator_name_listings",
+      "definition": "CREATE INDEX creator_name_listings_active_idx ON public.creator_name_listings USING btree (created_at DESC) WHERE (status = 'active'::text)"
+    },
+    {
+      "name": "creator_name_listings_pkey",
+      "table": "creator_name_listings",
+      "definition": "CREATE UNIQUE INDEX creator_name_listings_pkey ON public.creator_name_listings USING btree (id)"
+    },
+    {
+      "name": "creator_name_listings_seller_id_idx",
+      "table": "creator_name_listings",
+      "definition": "CREATE INDEX creator_name_listings_seller_id_idx ON public.creator_name_listings USING btree (seller_id)"
+    },
+    {
+      "name": "creator_name_listings_sold_to_idx",
+      "table": "creator_name_listings",
+      "definition": "CREATE INDEX creator_name_listings_sold_to_idx ON public.creator_name_listings USING btree (sold_to)"
+    },
+    {
+      "name": "creator_name_one_active_listing",
+      "table": "creator_name_listings",
+      "definition": "CREATE UNIQUE INDEX creator_name_one_active_listing ON public.creator_name_listings USING btree (lower(creator_name)) WHERE (status = 'active'::text)"
+    },
+    {
+      "name": "creator_profiles_name_ci_unique",
+      "table": "creator_profiles",
+      "definition": "CREATE UNIQUE INDEX creator_profiles_name_ci_unique ON public.creator_profiles USING btree (lower(btrim(creator_name)))"
+    },
+    {
+      "name": "creator_profiles_pkey",
+      "table": "creator_profiles",
+      "definition": "CREATE UNIQUE INDEX creator_profiles_pkey ON public.creator_profiles USING btree (user_id)"
+    },
+    {
+      "name": "deletion_requests_created_at_idx",
+      "table": "deletion_requests",
+      "definition": "CREATE INDEX deletion_requests_created_at_idx ON public.deletion_requests USING btree (created_at DESC)"
+    },
+    {
+      "name": "deletion_requests_game_id_idx",
+      "table": "deletion_requests",
+      "definition": "CREATE INDEX deletion_requests_game_id_idx ON public.deletion_requests USING btree (game_id)"
+    },
+    {
+      "name": "deletion_requests_pkey",
+      "table": "deletion_requests",
+      "definition": "CREATE UNIQUE INDEX deletion_requests_pkey ON public.deletion_requests USING btree (id)"
+    },
+    {
+      "name": "game_download_tokens_pkey",
+      "table": "game_download_tokens",
+      "definition": "CREATE UNIQUE INDEX game_download_tokens_pkey ON public.game_download_tokens USING btree (id)"
+    },
+    {
+      "name": "game_download_tokens_token_key",
+      "table": "game_download_tokens",
+      "definition": "CREATE UNIQUE INDEX game_download_tokens_token_key ON public.game_download_tokens USING btree (token)"
+    },
+    {
+      "name": "game_review_requests_pkey",
+      "table": "game_review_requests",
+      "definition": "CREATE UNIQUE INDEX game_review_requests_pkey ON public.game_review_requests USING btree (id)"
+    },
+    {
+      "name": "game_review_requests_status_created_idx",
+      "table": "game_review_requests",
+      "definition": "CREATE INDEX game_review_requests_status_created_idx ON public.game_review_requests USING btree (status, created_at DESC)"
+    },
+    {
+      "name": "game_views_game_id_idx",
+      "table": "game_views",
+      "definition": "CREATE INDEX game_views_game_id_idx ON public.game_views USING btree (game_id)"
+    },
+    {
+      "name": "game_views_pkey",
+      "table": "game_views",
+      "definition": "CREATE UNIQUE INDEX game_views_pkey ON public.game_views USING btree (id)"
+    },
+    {
+      "name": "game_views_user_id_game_id_viewed_on_key",
+      "table": "game_views",
+      "definition": "CREATE UNIQUE INDEX game_views_user_id_game_id_viewed_on_key ON public.game_views USING btree (user_id, game_id, viewed_on)"
+    },
+    {
+      "name": "game_views_user_idx",
+      "table": "game_views",
+      "definition": "CREATE INDEX game_views_user_idx ON public.game_views USING btree (user_id, id)"
+    },
+    {
+      "name": "games_category_idx",
+      "table": "games",
+      "definition": "CREATE INDEX games_category_idx ON public.games USING btree (category)"
+    },
+    {
+      "name": "games_created_at_idx",
+      "table": "games",
+      "definition": "CREATE INDEX games_created_at_idx ON public.games USING btree (created_at DESC)"
+    },
+    {
+      "name": "games_owner_idx",
+      "table": "games",
+      "definition": "CREATE INDEX games_owner_idx ON public.games USING btree (owner_id)"
+    },
+    {
+      "name": "games_pkey",
+      "table": "games",
+      "definition": "CREATE UNIQUE INDEX games_pkey ON public.games USING btree (id)"
+    },
+    {
+      "name": "view_reward_milestones_pkey",
+      "table": "view_reward_milestones",
+      "definition": "CREATE UNIQUE INDEX view_reward_milestones_pkey ON public.view_reward_milestones USING btree (user_id, milestone)"
+    }
+  ],
+  "policies": [
+    {
+      "name": "Users can read own BASE history",
+      "check": null,
+      "roles": [
+        "authenticated"
+      ],
+      "table": "base_ledger",
+      "using": "(( SELECT auth.uid() AS uid) = user_id)",
+      "command": "SELECT"
+    },
+    {
+      "name": "Users can read own BASE wallet",
+      "check": null,
+      "roles": [
+        "authenticated"
+      ],
+      "table": "base_wallets",
+      "using": "(( SELECT auth.uid() AS uid) = user_id)",
+      "command": "SELECT"
+    },
+    {
+      "name": "Public can view active creator name listings",
+      "check": null,
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "table": "creator_name_listings",
+      "using": "(status = 'active'::text)",
+      "command": "SELECT"
+    },
+    {
+      "name": "Public can view creator names",
+      "check": null,
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "table": "creator_profiles",
+      "using": "true",
+      "command": "SELECT"
+    },
+    {
+      "name": "Anyone can submit deletion requests",
+      "check": "((status = 'pending'::text) AND (EXISTS ( SELECT 1\n   FROM games g\n  WHERE ((g.id = deletion_requests.game_id) AND (g.status = 'published'::text)))))",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "table": "deletion_requests",
+      "using": null,
+      "command": "INSERT"
+    },
+    {
+      "name": "Public can read published games",
+      "check": null,
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "table": "games",
+      "using": "(status = 'published'::text)",
+      "command": "SELECT"
+    },
+    {
+      "name": "Publish reviewed games",
+      "check": "((status = ANY (ARRAY['published'::text, 'pending_review'::text])) AND (((owner_id IS NULL) AND (auth.uid() IS NULL)) OR (owner_id = ( SELECT auth.uid() AS uid))))",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "table": "games",
+      "using": null,
+      "command": "INSERT"
+    },
+    {
+      "name": "Users can delete own games",
+      "check": "(( SELECT auth.uid() AS uid) = owner_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "games",
+      "using": "(( SELECT auth.uid() AS uid) = owner_id)",
+      "command": "UPDATE"
+    },
+    {
+      "name": "Users can remove own games",
+      "check": null,
+      "roles": [
+        "authenticated"
+      ],
+      "table": "games",
+      "using": "(( SELECT auth.uid() AS uid) = owner_id)",
+      "command": "DELETE"
+    }
+  ],
+  "triggers": [
+    {
+      "name": "enforce_game_creator_name_before_insert",
+      "table": "games",
+      "definition": "EXECUTE FUNCTION enforce_game_creator_name()"
+    }
+  ],
+  "functions": [
+    {
+      "args": "p_creator_name text, p_amount bigint",
+      "name": "admin_grant_base",
+      "definition": "CREATE OR REPLACE FUNCTION public.admin_grant_base(p_creator_name text, p_amount bigint)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare v_user_id uuid; v_balance bigint;\nbegin\n  if p_creator_name is null or length(trim(p_creator_name)) < 3 then\n    raise exception 'Geçerli bir yapımcı adı gir.';\n  end if;\n  if p_amount is null or p_amount <= 0 then\n    raise exception 'Miktar sıfırdan büyük olmalı.';\n  end if;\n  select user_id into v_user_id from public.creator_profiles where lower(creator_name)=lower(trim(p_creator_name)) limit 1;\n  if v_user_id is null then raise exception 'Bu yapımcı adına ait hesap bulunamadı.'; end if;\n  insert into public.base_wallets(user_id,balance,valid_views,updated_at)\n  values(v_user_id,p_amount,0,now())\n  on conflict(user_id) do update set balance=public.base_wallets.balance+p_amount,updated_at=now()\n  returning balance into v_balance;\n  insert into public.base_ledger(user_id,amount,reason,reference_id)\n  values(v_user_id,p_amount,'Yönetici tarafından BASE yüklendi', 'admin-grant-'||gen_random_uuid()::text);\n  return jsonb_build_object('ok',true,'balance',v_balance,'amount',p_amount,'creator_name',trim(p_creator_name));\nend;\n$function$\n"
+    },
+    {
+      "args": "p_reference_id text",
+      "name": "base_ai_charge",
+      "definition": "CREATE OR REPLACE FUNCTION public.base_ai_charge(p_reference_id text)\n RETURNS bigint\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare v_balance bigint;\nbegin\n if auth.uid() is null then raise exception 'Yapay zekâyı kullanmak için giriş yapmalısın.'; end if;\n if p_reference_id is null or length(p_reference_id)>100 then raise exception 'İşlem kodu geçersiz.'; end if;\n insert into public.base_wallets(user_id) values(auth.uid()) on conflict do nothing;\n update public.base_wallets set balance=balance-50,updated_at=now()\n where user_id=auth.uid() and balance>=50 returning balance into v_balance;\n if not found then raise exception 'Yapay zekâ için 50 BASE gerekiyor.'; end if;\n insert into public.base_ledger(user_id,amount,reason,reference_id)\n values(auth.uid(),-50,'Yapay zekâ sorusu',p_reference_id);\n return v_balance;\nend; $function$\n"
+    },
+    {
+      "args": "p_user_id uuid, p_reference_id text",
+      "name": "base_ai_refund",
+      "definition": "CREATE OR REPLACE FUNCTION public.base_ai_refund(p_user_id uuid, p_reference_id text)\n RETURNS boolean\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare v_amount bigint;\nbegin\n if p_user_id is null or p_reference_id is null then return false; end if;\n if exists(select 1 from public.base_ledger where user_id=p_user_id and reference_id='refund:'||p_reference_id) then return false; end if;\n select amount into v_amount from public.base_ledger\n where user_id=p_user_id and reference_id=p_reference_id and reason='Yapay zekâ sorusu';\n if v_amount is null then return false; end if;\n update public.base_wallets set balance=balance+50,updated_at=now() where user_id=p_user_id;\n insert into public.base_ledger(user_id,amount,reason,reference_id)\n values(p_user_id,50,'Başarısız yapay zekâ isteği iadesi','refund:'||p_reference_id);\n return true;\nend; $function$\n"
+    },
+    {
+      "args": "",
+      "name": "base_get_balance",
+      "definition": "CREATE OR REPLACE FUNCTION public.base_get_balance()\n RETURNS bigint\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare v_balance bigint;\nbegin\n  if auth.uid() is null then raise exception 'Giriş yapmalısın.'; end if;\n  insert into public.base_wallets(user_id) values (auth.uid()) on conflict do nothing;\n  select balance into v_balance from public.base_wallets where user_id=auth.uid();\n  return v_balance;\nend; $function$\n"
+    },
+    {
+      "args": "p_reference_id text",
+      "name": "base_publish_bypass_charge",
+      "definition": "CREATE OR REPLACE FUNCTION public.base_publish_bypass_charge(p_reference_id text)\n RETURNS bigint\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare v_balance bigint;\nbegin\n  if auth.uid() is null then raise exception 'Yine de paylaşmak için hesabına giriş yapmalısın.'; end if;\n  if p_reference_id is null or length(p_reference_id) > 100 then raise exception 'İşlem kodu geçersiz.'; end if;\n  insert into public.base_wallets(user_id) values(auth.uid()) on conflict do nothing;\n  update public.base_wallets\n    set balance = balance - 50, updated_at = now()\n    where user_id = auth.uid() and balance >= 50\n    returning balance into v_balance;\n  if not found then raise exception 'Yine de paylaşmak için 50 BASE gerekiyor.'; end if;\n  insert into public.base_ledger(user_id,amount,reason,reference_id)\n    values(auth.uid(),-50,'Kod kontrolü uyarısını geçerek paylaşım',p_reference_id);\n  return v_balance;\nend;\n$function$\n"
+    },
+    {
+      "args": "p_user_id uuid, p_reference_id text",
+      "name": "base_publish_bypass_refund",
+      "definition": "CREATE OR REPLACE FUNCTION public.base_publish_bypass_refund(p_user_id uuid, p_reference_id text)\n RETURNS boolean\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nbegin\n  if p_user_id is null or p_reference_id is null then return false; end if;\n  if exists(select 1 from public.base_ledger where user_id=p_user_id and reference_id='publish-refund:'||p_reference_id) then return false; end if;\n  if not exists(select 1 from public.base_ledger where user_id=p_user_id and reference_id=p_reference_id and reason='Kod kontrolü uyarısını geçerek paylaşım') then return false; end if;\n  update public.base_wallets set balance=balance+50,updated_at=now() where user_id=p_user_id;\n  insert into public.base_ledger(user_id,amount,reason,reference_id)\n    values(p_user_id,50,'Başarısız paylaşım için BASE iadesi','publish-refund:'||p_reference_id);\n  return true;\nend;\n$function$\n"
+    },
+    {
+      "args": "p_game_id uuid",
+      "name": "base_record_game_view",
+      "definition": "CREATE OR REPLACE FUNCTION public.base_record_game_view(p_game_id uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare\n  v_inserted bigint;\n  v_count bigint;\n  v_reward bigint := 0;\n  v_balance bigint;\n  v_game record;\n  v_owner_id uuid;\n  v_milestone integer;\nbegin\n  if auth.uid() is null then\n    raise exception 'BASE kazanmak için giriş yapmalısın.';\n  end if;\n\n  select id, status, source_game_id, owner_id\n    into v_game\n    from public.games\n   where id = p_game_id;\n\n  if not found or v_game.status <> 'published' then\n    raise exception 'Oyun bulunamadı.';\n  end if;\n\n  if v_game.source_game_id is not null then\n    -- Kopya oyunun yayıncısı kendi kopyasının görüntülenmelerinden ödül alamaz.\n    if v_game.owner_id is not null and v_game.owner_id = auth.uid() then\n      return jsonb_build_object('counted', false, 'reward', 0, 'reward_to', null, 'total_views', 0, 'is_copy', true);\n    end if;\n\n    insert into public.copy_game_view_events(original_game_id, viewer_id)\n    values (v_game.source_game_id, auth.uid())\n    on conflict (original_game_id, viewer_id) do nothing\n    returning 1 into v_inserted;\n\n    select count(*) into v_count\n      from public.copy_game_view_events\n     where original_game_id = v_game.source_game_id;\n\n    if v_inserted is not null and mod(v_count, 10) = 0 then\n      select g.owner_id into v_owner_id\n        from public.games g\n       where g.id = v_game.source_game_id;\n\n      if v_owner_id is null then\n        select cp.user_id into v_owner_id\n          from public.games g\n          join public.creator_profiles cp\n            on lower(btrim(cp.creator_name)) = lower(btrim(g.author_name))\n         where g.id = v_game.source_game_id\n         limit 1;\n      end if;\n\n      if v_owner_id is not null then\n        v_milestone := (v_count / 10)::integer;\n        insert into public.copy_view_reward_milestones(original_game_id, milestone)\n        values (v_game.source_game_id, v_milestone)\n        on conflict do nothing;\n\n        if found then\n          insert into public.base_wallets(user_id, balance, valid_views, updated_at)\n          values (v_owner_id, 0, 0, now())\n          on conflict (user_id) do nothing;\n\n          update public.base_wallets\n             set balance = balance + 100, updated_at = now()\n           where user_id = v_owner_id\n           returning balance into v_balance;\n\n          insert into public.base_ledger(user_id, amount, reason, reference_id)\n          values (\n            v_owner_id,\n            100,\n            'Kopya oyunun 10 benzersiz görüntülenmesi — asıl yapımcı ödülü',\n            'copyviews:' || v_game.source_game_id::text || ':' || v_milestone::text\n          );\n          v_reward := 100;\n        end if;\n      end if;\n    end if;\n\n    return jsonb_build_object(\n      'counted', v_inserted is not null,\n      'reward', v_reward,\n      'reward_to', case when v_reward > 0 then 'original_creator' else null end,\n      'balance', v_balance,\n      'total_views', coalesce(v_count, 0),\n      'is_copy', true\n    );\n  end if;\n\n  insert into public.game_views(user_id, game_id)\n  values (auth.uid(), p_game_id)\n  on conflict (user_id, game_id, viewed_on) do nothing\n  returning id into v_inserted;\n\n  insert into public.base_wallets(user_id)\n  values (auth.uid())\n  on conflict do nothing;\n\n  if v_inserted is not null then\n    update public.base_wallets\n       set valid_views = valid_views + 1, updated_at = now()\n     where user_id = auth.uid()\n     returning valid_views, balance into v_count, v_balance;\n\n    if mod(v_count, 10) = 0 then\n      insert into public.view_reward_milestones(user_id, milestone)\n      values (auth.uid(), (v_count / 10)::integer)\n      on conflict do nothing;\n\n      if found then\n        v_reward := 100;\n        update public.base_wallets\n           set balance = balance + 100, updated_at = now()\n         where user_id = auth.uid()\n         returning balance into v_balance;\n\n        insert into public.base_ledger(user_id, amount, reason, reference_id)\n        values (auth.uid(), 100, '10 geçerli oyun görüntülenmesi', 'views:' || v_count::text);\n      end if;\n    end if;\n  else\n    select valid_views, balance into v_count, v_balance\n      from public.base_wallets where user_id = auth.uid();\n  end if;\n\n  return jsonb_build_object(\n    'counted', v_inserted is not null,\n    'reward', v_reward,\n    'balance', v_balance,\n    'total_views', coalesce(v_count, 0),\n    'is_copy', false\n  );\nend;\n$function$\n"
+    },
+    {
+      "args": "",
+      "name": "base_spin",
+      "definition": "CREATE OR REPLACE FUNCTION public.base_spin()\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare v_reward bigint; v_balance bigint; v_inserted uuid;\nbegin\n  if auth.uid() is null then raise exception 'Çarkı kullanmak için giriş yapmalısın.'; end if;\n  v_reward := (array[10,20,30,50,100])[1+floor(random()*5)::integer];\n  insert into public.base_wallets(user_id) values(auth.uid()) on conflict do nothing;\n  insert into public.base_spins(user_id,spin_date,reward)\n  values(auth.uid(),(timezone('utc',now()))::date,v_reward)\n  on conflict(user_id,spin_date) do nothing returning gen_random_uuid() into v_inserted;\n  if v_inserted is null then raise exception 'Bugünkü çark hakkını zaten kullandın.'; end if;\n  update public.base_wallets set balance=balance+v_reward,updated_at=now() where user_id=auth.uid() returning balance into v_balance;\n  insert into public.base_ledger(user_id,amount,reason,reference_id)\n  values(auth.uid(),v_reward,'Günlük şans çarkı', 'spin:'||(timezone('utc',now()))::date::text);\n  return jsonb_build_object('reward',v_reward,'balance',v_balance);\nend; $function$\n"
+    },
+    {
+      "args": "p_creator_name text, p_amount bigint",
+      "name": "base_transfer",
+      "definition": "CREATE OR REPLACE FUNCTION public.base_transfer(p_creator_name text, p_amount bigint)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare v_to uuid; v_from_balance bigint; v_to_balance bigint;\nbegin\n  if auth.uid() is null then raise exception 'Giriş yapmalısın.'; end if;\n  if p_amount is null or p_amount<1 or p_amount>100000 then raise exception 'Tutar 1-100000 BASE arasında olmalı.'; end if;\n  select user_id into v_to from public.creator_profiles where lower(btrim(creator_name))=lower(btrim(p_creator_name));\n  if v_to is null then raise exception 'Yapımcı adı bulunamadı.'; end if;\n  if v_to=auth.uid() then raise exception 'Kendine BASE gönderemezsin.'; end if;\n  insert into public.base_wallets(user_id) values(auth.uid()),(v_to) on conflict do nothing;\n  perform 1 from public.base_wallets where user_id in (auth.uid(),v_to) order by user_id for update;\n  update public.base_wallets set balance=balance-p_amount,updated_at=now()\n   where user_id=auth.uid() and balance>=p_amount returning balance into v_from_balance;\n  if not found then raise exception 'Yetersiz BASE bakiyesi.'; end if;\n  update public.base_wallets set balance=balance+p_amount,updated_at=now()\n   where user_id=v_to returning balance into v_to_balance;\n  insert into public.base_ledger(user_id,amount,reason,reference_id)\n  values(auth.uid(),-p_amount,'BASE gönderimi',v_to::text),(v_to,p_amount,'BASE transferi',auth.uid()::text);\n  return jsonb_build_object('sent',p_amount,'balance',v_from_balance);\nend; $function$\n"
+    },
+    {
+      "args": "",
+      "name": "create_creator_profile_for_new_auth_user",
+      "definition": "CREATE OR REPLACE FUNCTION public.create_creator_profile_for_new_auth_user()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare\n  chosen_name text;\nbegin\n  chosen_name := btrim(coalesce(new.raw_user_meta_data ->> 'creator_name', ''));\n  if char_length(chosen_name) < 3 or char_length(chosen_name) > 40 then\n    raise exception 'Yapımcı adı 3-40 karakter arasında olmalı.';\n  end if;\n  insert into public.creator_profiles(user_id, creator_name)\n  values (new.id, chosen_name);\n  return new;\nend;\n$function$\n"
+    },
+    {
+      "args": "p_listing_id uuid",
+      "name": "creator_name_buy",
+      "definition": "CREATE OR REPLACE FUNCTION public.creator_name_buy(p_listing_id uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare v_listing public.creator_name_listings%rowtype; v_buyer_name text; v_balance bigint; v_new_seller_name text;\nbegin\n  if auth.uid() is null then raise exception 'Giriş yapmalısın.'; end if;\n  select * into v_listing from public.creator_name_listings where id=p_listing_id and status='active' for update;\n  if not found then raise exception 'İlan artık satışta değil.'; end if;\n  if v_listing.seller_id=auth.uid() then raise exception 'Kendi ilanını satın alamazsın.'; end if;\n  select creator_name into v_buyer_name from public.creator_profiles where user_id=auth.uid() for update;\n  if v_buyer_name is null then raise exception 'Önce bir yapımcı adı oluşturmalısın.'; end if;\n  insert into public.base_wallets(user_id) values(auth.uid()),(v_listing.seller_id) on conflict do nothing;\n  perform 1 from public.base_wallets where user_id in (auth.uid(),v_listing.seller_id) order by user_id for update;\n  update public.base_wallets set balance=balance-v_listing.price,updated_at=now()\n   where user_id=auth.uid() and balance>=v_listing.price returning balance into v_balance;\n  if not found then raise exception 'Yetersiz BASE bakiyesi.'; end if;\n  update public.base_wallets set balance=balance+v_listing.price,updated_at=now() where user_id=v_listing.seller_id;\n  v_new_seller_name := 'Oyuncu-'||right(replace(v_listing.seller_id::text,'-',''),8);\n  update public.creator_profiles set creator_name=v_new_seller_name where user_id=v_listing.seller_id;\n  update public.creator_profiles set creator_name=v_listing.creator_name where user_id=auth.uid();\n  update public.creator_name_listings set status='sold',sold_to=auth.uid(),sold_at=now() where id=v_listing.id;\n  insert into public.base_ledger(user_id,amount,reason,reference_id)\n  values(auth.uid(),-v_listing.price,'Yapımcı adı satın alımı',v_listing.id::text),\n        (v_listing.seller_id,v_listing.price,'Yapımcı adı satışı',v_listing.id::text);\n  return jsonb_build_object('purchased_name',v_listing.creator_name,'balance',v_balance);\nend; $function$\n"
+    },
+    {
+      "args": "p_listing_id uuid",
+      "name": "creator_name_cancel",
+      "definition": "CREATE OR REPLACE FUNCTION public.creator_name_cancel(p_listing_id uuid)\n RETURNS boolean\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nbegin\n  if auth.uid() is null then raise exception 'Giriş yapmalısın.'; end if;\n  update public.creator_name_listings set status='cancelled'\n   where id=p_listing_id and seller_id=auth.uid() and status='active';\n  return found;\nend; $function$\n"
+    },
+    {
+      "args": "p_price bigint",
+      "name": "creator_name_list",
+      "definition": "CREATE OR REPLACE FUNCTION public.creator_name_list(p_price bigint)\n RETURNS uuid\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare v_name text; v_id uuid;\nbegin\n  if auth.uid() is null then raise exception 'Giriş yapmalısın.'; end if;\n  if p_price is null or p_price<1 or p_price>1000000 then raise exception 'Fiyat 1-1000000 BASE arasında olmalı.'; end if;\n  select creator_name into v_name from public.creator_profiles where user_id=auth.uid() for update;\n  if v_name is null then raise exception 'Önce yapımcı adını oluşturmalısın.'; end if;\n  if exists(select 1 from public.creator_name_listings where seller_id=auth.uid() and status='active') then raise exception 'Zaten aktif bir ilanı var.'; end if;\n  insert into public.creator_name_listings(seller_id,creator_name,price) values(auth.uid(),v_name,p_price) returning id into v_id;\n  return v_id;\nend; $function$\n"
+    },
+    {
+      "args": "",
+      "name": "creator_name_my_listing",
+      "definition": "CREATE OR REPLACE FUNCTION public.creator_name_my_listing()\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare v public.creator_name_listings%rowtype;\nbegin\n if auth.uid() is null then raise exception 'Giriş yapmalısın.'; end if;\n select * into v from public.creator_name_listings\n where seller_id=auth.uid() and status='active'\n order by created_at desc limit 1;\n if not found then return null; end if;\n return jsonb_build_object('id',v.id,'creator_name',v.creator_name,'price',v.price);\nend; $function$\n"
+    },
+    {
+      "args": "",
+      "name": "enforce_game_creator_name",
+      "definition": "CREATE OR REPLACE FUNCTION public.enforce_game_creator_name()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO ''\nAS $function$\ndeclare\n  account_name text;\nbegin\n  if auth.uid() is not null then\n    select cp.creator_name into account_name\n    from public.creator_profiles cp\n    where cp.user_id = auth.uid();\n    if account_name is null then\n      raise exception 'Hesabına ait yapımcı adı bulunamadı. Lütfen tekrar giriş yap.';\n    end if;\n    new.author_name := account_name;\n  else\n    new.author_name := btrim(coalesce(new.author_name, 'Anonim'));\n    if exists (\n      select 1 from public.creator_profiles cp\n      where lower(btrim(cp.creator_name)) = lower(btrim(new.author_name))\n    ) then\n      raise exception 'Bu yapımcı adı kayıtlı bir hesaba ait. Başka bir ad seç.';\n    end if;\n  end if;\n  return new;\nend;\n$function$\n"
+    },
+    {
+      "args": "",
+      "name": "rls_auto_enable",
+      "definition": "CREATE OR REPLACE FUNCTION public.rls_auto_enable()\n RETURNS event_trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog'\nAS $function$\nDECLARE\n  cmd record;\n  tbl name;\nBEGIN\n  FOR cmd IN\n    SELECT *\n    FROM pg_event_trigger_ddl_commands()\n    WHERE command_tag IN ('CREATE TABLE', 'CREATE TABLE AS', 'SELECT INTO')\n      AND object_type IN ('table','partitioned table')\n  LOOP\n     IF cmd.schema_name IS NOT NULL AND cmd.schema_name IN ('public') AND cmd.schema_name NOT IN ('pg_catalog','information_schema') AND cmd.schema_name NOT LIKE 'pg_toast%' AND cmd.schema_name NOT LIKE 'pg_temp%' THEN\n      BEGIN\n        SELECT c.relname INTO tbl FROM pg_catalog.pg_class c WHERE c.oid = cmd.objid;\n        EXECUTE format('alter table if exists %I.%I enable row level security', cmd.schema_name, tbl);\n        RAISE LOG 'rls_auto_enable: enabled RLS on %', cmd.object_identity;\n      EXCEPTION\n        WHEN OTHERS THEN\n          RAISE LOG 'rls_auto_enable: failed to enable RLS on %', cmd.object_identity;\n      END;\n     ELSE\n        RAISE LOG 'rls_auto_enable: skip % (either system schema or not in enforced list: %.)', cmd.object_identity, cmd.schema_name;\n     END IF;\n  END LOOP;\nEND;\n$function$\n"
+    }
+  ],
+  "extensions": [
+    "pg_stat_statements",
+    "pgcrypto",
+    "plpgsql",
+    "supabase_vault",
+    "uuid-ossp"
+  ],
+  "constraints": [
+    {
+      "name": "base_game_views_game_id_fkey",
+      "type": "FOREIGN KEY",
+      "table": "base_game_views",
+      "definition": "FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "base_game_views_pkey",
+      "type": "PRIMARY KEY",
+      "table": "base_game_views",
+      "definition": "PRIMARY KEY (user_id, game_id)"
+    },
+    {
+      "name": "base_game_views_user_id_fkey",
+      "type": "FOREIGN KEY",
+      "table": "base_game_views",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "base_ledger_pkey",
+      "type": "PRIMARY KEY",
+      "table": "base_ledger",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "base_ledger_user_id_fkey",
+      "type": "FOREIGN KEY",
+      "table": "base_ledger",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "base_spins_pkey",
+      "type": "PRIMARY KEY",
+      "table": "base_spins",
+      "definition": "PRIMARY KEY (user_id, spin_date)"
+    },
+    {
+      "name": "base_spins_reward_check",
+      "type": "CHECK",
+      "table": "base_spins",
+      "definition": "CHECK ((reward > 0))"
+    },
+    {
+      "name": "base_spins_user_id_fkey",
+      "type": "FOREIGN KEY",
+      "table": "base_spins",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "base_wallets_balance_check",
+      "type": "CHECK",
+      "table": "base_wallets",
+      "definition": "CHECK ((balance >= 0))"
+    },
+    {
+      "name": "base_wallets_pkey",
+      "type": "PRIMARY KEY",
+      "table": "base_wallets",
+      "definition": "PRIMARY KEY (user_id)"
+    },
+    {
+      "name": "base_wallets_user_id_fkey",
+      "type": "FOREIGN KEY",
+      "table": "base_wallets",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "base_wallets_valid_views_check",
+      "type": "CHECK",
+      "table": "base_wallets",
+      "definition": "CHECK ((valid_views >= 0))"
+    },
+    {
+      "name": "base_wheel_spins_pkey",
+      "type": "PRIMARY KEY",
+      "table": "base_wheel_spins",
+      "definition": "PRIMARY KEY (user_id, spin_date)"
+    },
+    {
+      "name": "base_wheel_spins_reward_check",
+      "type": "CHECK",
+      "table": "base_wheel_spins",
+      "definition": "CHECK (((reward >= 10) AND (reward <= 100)))"
+    },
+    {
+      "name": "base_wheel_spins_user_id_fkey",
+      "type": "FOREIGN KEY",
+      "table": "base_wheel_spins",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "copy_game_view_events_original_game_id_fkey",
+      "type": "FOREIGN KEY",
+      "table": "copy_game_view_events",
+      "definition": "FOREIGN KEY (original_game_id) REFERENCES games(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "copy_game_view_events_pkey",
+      "type": "PRIMARY KEY",
+      "table": "copy_game_view_events",
+      "definition": "PRIMARY KEY (original_game_id, viewer_id)"
+    },
+    {
+      "name": "copy_game_view_events_viewer_id_fkey",
+      "type": "FOREIGN KEY",
+      "table": "copy_game_view_events",
+      "definition": "FOREIGN KEY (viewer_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "copy_view_reward_milestones_milestone_check",
+      "type": "CHECK",
+      "table": "copy_view_reward_milestones",
+      "definition": "CHECK ((milestone > 0))"
+    },
+    {
+      "name": "copy_view_reward_milestones_original_game_id_fkey",
+      "type": "FOREIGN KEY",
+      "table": "copy_view_reward_milestones",
+      "definition": "FOREIGN KEY (original_game_id) REFERENCES games(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "copy_view_reward_milestones_pkey",
+      "type": "PRIMARY KEY",
+      "table": "copy_view_reward_milestones",
+      "definition": "PRIMARY KEY (original_game_id, milestone)"
+    },
+    {
+      "name": "creator_name_listings_pkey",
+      "type": "PRIMARY KEY",
+      "table": "creator_name_listings",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "creator_name_listings_price_check",
+      "type": "CHECK",
+      "table": "creator_name_listings",
+      "definition": "CHECK (((price > 0) AND (price <= 100000000)))"
+    },
+    {
+      "name": "creator_name_listings_seller_id_fkey",
+      "type": "FOREIGN KEY",
+      "table": "creator_name_listings",
+      "definition": "FOREIGN KEY (seller_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "creator_name_listings_sold_to_fkey",
+      "type": "FOREIGN KEY",
+      "table": "creator_name_listings",
+      "definition": "FOREIGN KEY (sold_to) REFERENCES auth.users(id)"
+    },
+    {
+      "name": "creator_name_listings_status_check",
+      "type": "CHECK",
+      "table": "creator_name_listings",
+      "definition": "CHECK ((status = ANY (ARRAY['active'::text, 'sold'::text, 'cancelled'::text])))"
+    },
+    {
+      "name": "creator_profiles_name_length",
+      "type": "CHECK",
+      "table": "creator_profiles",
+      "definition": "CHECK (((char_length(btrim(creator_name)) >= 3) AND (char_length(btrim(creator_name)) <= 40)))"
+    },
+    {
+      "name": "creator_profiles_pkey",
+      "type": "PRIMARY KEY",
+      "table": "creator_profiles",
+      "definition": "PRIMARY KEY (user_id)"
+    },
+    {
+      "name": "creator_profiles_user_id_fkey",
+      "type": "FOREIGN KEY",
+      "table": "creator_profiles",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "deletion_requests_admin_note_check",
+      "type": "CHECK",
+      "table": "deletion_requests",
+      "definition": "CHECK (((admin_note IS NULL) OR (char_length(admin_note) <= 500)))"
+    },
+    {
+      "name": "deletion_requests_game_id_fkey",
+      "type": "FOREIGN KEY",
+      "table": "deletion_requests",
+      "definition": "FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "deletion_requests_pkey",
+      "type": "PRIMARY KEY",
+      "table": "deletion_requests",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "deletion_requests_reason_check",
+      "type": "CHECK",
+      "table": "deletion_requests",
+      "definition": "CHECK (((char_length(reason) >= 5) AND (char_length(reason) <= 1000)))"
+    },
+    {
+      "name": "deletion_requests_status_check",
+      "type": "CHECK",
+      "table": "deletion_requests",
+      "definition": "CHECK ((status = ANY (ARRAY['pending'::text, 'approved'::text, 'rejected'::text])))"
+    },
+    {
+      "name": "game_download_tokens_game_id_fkey",
+      "type": "FOREIGN KEY",
+      "table": "game_download_tokens",
+      "definition": "FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "game_download_tokens_pkey",
+      "type": "PRIMARY KEY",
+      "table": "game_download_tokens",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "game_download_tokens_token_key",
+      "type": "UNIQUE",
+      "table": "game_download_tokens",
+      "definition": "UNIQUE (token)"
+    },
+    {
+      "name": "game_review_requests_game_id_fkey",
+      "type": "FOREIGN KEY",
+      "table": "game_review_requests",
+      "definition": "FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "game_review_requests_pkey",
+      "type": "PRIMARY KEY",
+      "table": "game_review_requests",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "game_review_requests_status_check",
+      "type": "CHECK",
+      "table": "game_review_requests",
+      "definition": "CHECK ((status = ANY (ARRAY['pending'::text, 'approved'::text, 'rejected'::text])))"
+    },
+    {
+      "name": "game_views_game_id_fkey",
+      "type": "FOREIGN KEY",
+      "table": "game_views",
+      "definition": "FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "game_views_pkey",
+      "type": "PRIMARY KEY",
+      "table": "game_views",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "game_views_user_id_fkey",
+      "type": "FOREIGN KEY",
+      "table": "game_views",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "game_views_user_id_game_id_viewed_on_key",
+      "type": "UNIQUE",
+      "table": "game_views",
+      "definition": "UNIQUE (user_id, game_id, viewed_on)"
+    },
+    {
+      "name": "games_author_name_check",
+      "type": "CHECK",
+      "table": "games",
+      "definition": "CHECK ((char_length(author_name) <= 40))"
+    },
+    {
+      "name": "games_category_check",
+      "type": "CHECK",
+      "table": "games",
+      "definition": "CHECK ((char_length(category) <= 40))"
+    },
+    {
+      "name": "games_code_check_status_check",
+      "type": "CHECK",
+      "table": "games",
+      "definition": "CHECK ((code_check_status = ANY (ARRAY['unchecked'::text, 'clean'::text, 'warning'::text, 'pending_review'::text, 'unverified'::text])))"
+    },
+    {
+      "name": "games_description_check",
+      "type": "CHECK",
+      "table": "games",
+      "definition": "CHECK ((char_length(description) <= 500))"
+    },
+    {
+      "name": "games_device_support_check",
+      "type": "CHECK",
+      "table": "games",
+      "definition": "CHECK ((device_support = ANY (ARRAY['mobile'::text, 'desktop'::text, 'both'::text])))"
+    },
+    {
+      "name": "games_game_code_check",
+      "type": "CHECK",
+      "table": "games",
+      "definition": "CHECK (((char_length(game_code) >= 1) AND (char_length(game_code) <= 200000)))"
+    },
+    {
+      "name": "games_owner_id_fkey",
+      "type": "FOREIGN KEY",
+      "table": "games",
+      "definition": "FOREIGN KEY (owner_id) REFERENCES auth.users(id) ON DELETE SET NULL"
+    },
+    {
+      "name": "games_pkey",
+      "type": "PRIMARY KEY",
+      "table": "games",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "games_source_game_id_fkey",
+      "type": "FOREIGN KEY",
+      "table": "games",
+      "definition": "FOREIGN KEY (source_game_id) REFERENCES games(id) ON DELETE SET NULL"
+    },
+    {
+      "name": "games_status_check",
+      "type": "CHECK",
+      "table": "games",
+      "definition": "CHECK ((status = ANY (ARRAY['published'::text, 'deleted'::text, 'pending_review'::text, 'rejected'::text])))"
+    },
+    {
+      "name": "games_title_check",
+      "type": "CHECK",
+      "table": "games",
+      "definition": "CHECK (((char_length(title) >= 1) AND (char_length(title) <= 80)))"
+    },
+    {
+      "name": "view_reward_milestones_pkey",
+      "type": "PRIMARY KEY",
+      "table": "view_reward_milestones",
+      "definition": "PRIMARY KEY (user_id, milestone)"
+    },
+    {
+      "name": "view_reward_milestones_user_id_fkey",
+      "type": "FOREIGN KEY",
+      "table": "view_reward_milestones",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    }
+  ],
+  "storage_buckets": [
+    {
+      "id": "game-covers",
+      "name": "game-covers",
+      "public": true,
+      "file_size_limit": 2097152,
+      "allowed_mime_types": [
+        "image/png",
+        "image/jpeg",
+        "image/webp",
+        "image/gif"
+      ]
+    }
+  ]
+}
