@@ -1,0 +1,10 @@
+project_id = "rwcfwtmptvlqajiojpio"
+
+[functions.gameshare-ai]
+verify_jwt = false
+
+[functions.gameshare-codecheck]
+verify_jwt = false
+
+[functions.gameshare-admin]
+verify_jwt = false
