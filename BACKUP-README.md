@@ -17,6 +17,7 @@ This branch is an export snapshot of the GameShareBase application and its conne
 - Generated current-schema SQL: supabase/schema.sql (tables, constraints, indexes, RLS policies, SQL functions and triggers; review before applying).
 - Game records and complete HTML/JS code in supabase/data/games-part-*.json. Contains 41 rows including soft-deleted rows; this is app content, not Auth user accounts.
 - Deployment/configuration notes and required secret names.
+- API key setup guide: API-KEY-KURULUM-REHBERI.md (exact file/secret locations and safe setup steps).
 
 ## Edge Functions
 - gameshare-ai v11
