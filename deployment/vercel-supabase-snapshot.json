@@ -1,0 +1,67 @@
+{
+  "exported_at": "2026-12-21",
+  "provider": "Vercel",
+  "project": {
+    "id": "prj_IVRwBoBN4kdi0QfF3cRdwopc9izG",
+    "name": "gameshare",
+    "accountId": "team_AIq6A6qMRAFYBAsv86jUVtA0",
+    "nodeVersion": "26.x",
+    "framework": null,
+    "domains": [
+      "gamesharebase.vercel.app",
+      "gameshare-lemon.vercel.app",
+      "gameshare-acme-ce8.vercel.app",
+      "gameshare-git-main-acme-ce8.vercel.app"
+    ],
+    "ssoProtection": {
+      "enabled": true,
+      "deploymentType": "all_except_custom_domains"
+    },
+    "passwordProtection": {
+      "enabled": false
+    },
+    "trustedIps": {
+      "enabled": false,
+      "addresses": []
+    },
+    "latestProductionDeployment": {
+      "id": "dpl_CuggFuMcFCYkn6FSLwx39axvPi31",
+      "url": "gameshare-nlsrvdxgr-acme-ce8.vercel.app",
+      "state": "READY",
+      "commit": "3c0968ad800c623325219c252233c7ff948486f8",
+      "branch": "main",
+      "message": "Add admin control to clear possible code error warnings"
+    },
+    "envVars": [],
+    "note": "Vercel environment variable listing returned empty; Supabase Edge Function secrets are separate and not exported."
+  },
+  "supabase": {
+    "project_ref": "rwcfwtmptvlqajiojpio",
+    "url": "https://rwcfwtmptvlqajiojpio.supabase.co",
+    "functions": [
+      {
+        "name": "gameshare-ai",
+        "version": 11,
+        "verify_jwt": false
+      },
+      {
+        "name": "gameshare-codecheck",
+        "version": 21,
+        "verify_jwt": false
+      },
+      {
+        "name": "gameshare-admin",
+        "version": 12,
+        "verify_jwt": false
+      }
+    ],
+    "required_secret_names": [
+      "SUPABASE_URL",
+      "SUPABASE_SERVICE_ROLE_KEY",
+      "GEMINI_API_KEY",
+      "GEMINI_CODECHECK_API_KEY"
+    ],
+    "secret_values_exported": false,
+    "migration_history_api_records": 12
+  }
+}
