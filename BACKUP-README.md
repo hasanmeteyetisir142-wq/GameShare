@@ -14,6 +14,7 @@ This branch is an export snapshot of the GameShareBase application and its conne
 - Root app files from the source GitHub branch (including index.html and vercel.json).
 - Supabase Edge Function source code under supabase/functions/.
 - Supabase schema metadata snapshot: supabase/schema-snapshot.json (tables/columns, constraints, indexes, RLS policies, triggers, SQL functions, extensions, storage buckets).
+- Generated current-schema SQL: supabase/schema.sql (tables, constraints, indexes, RLS policies, SQL functions and triggers; review before applying).
 - Game records and complete HTML/JS code in supabase/data/games-part-*.json. Contains 41 rows including soft-deleted rows; this is app content, not Auth user accounts.
 - Deployment/configuration notes and required secret names.
 
@@ -53,7 +54,7 @@ The remote project records these migration versions/names:
 - 20261201184805 allow_secure_game_review_submissions
 - 20261202211145 copy_game_base_rewards
 
-Important: Supabase's migration history API exposed version/name records, not the original migration SQL files. The current live schema is captured in schema-snapshot.json, but this is not a directly executable pg_dump or migration chain. Recreate the schema/RLS/functions/triggers from that snapshot or generate proper SQL migrations before production migration.
+Important: Supabase's migration history API exposed version/name records, not the original ordered migration SQL files. supabase/schema.sql is a generated current-schema snapshot intended for a fresh project, not the original migration chain or a full pg_dump. Review extension availability, auth dependencies, grants and security before applying; use the migration list for historical reference.
 
 ## Important migration caveats
 - Auth users/passwords/sessions are NOT exported. Create/import users separately using a secure Supabase Auth migration process; never put passwords or service keys in this repo.
