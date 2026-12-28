@@ -151,7 +151,12 @@ async function saveGame(g){
   const {data,error}=await db.functions.invoke("gameshare-codecheck",{body:{action:"publish",game:g}});
   if(error){
    let detail=error.message||"Kod kontrolü veya kayıt işlemi başarısız.";
-   if(error.context&&typeof error.context.json==="function"){try{const payload=await error.context.json();if(payload?.error)detail=payload.error;}catch{}}
+   const response=error.context;
+   if(response&&typeof response.clone==="function"){
+    try{const payload=await response.clone().json();if(payload?.error)detail=payload.error;}
+    catch{try{const raw=await response.clone().text();if(raw)detail=raw.slice(0,350);}catch{}}
+    if(response.status)detail+=" (HTTP "+response.status+")";
+   }
    throw new Error(detail);
   }
   if(!data?.ok)throw new Error(data?.error||"Oyun kaydedilemedi.");if(data.game?.game_code!==undefined&&data.game.game_code.length!==g.game_code.length)throw new Error("Kodun tamamı kaydedilemedi! Gönderilen: "+g.game_code.length+" karakter, kaydedilen: "+data.game.game_code.length+" karakter. Lütfen tekrar dene.");
